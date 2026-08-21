@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>MIGRA TRACK</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1f4e75, #4fd1c5);
+            overflow: hidden;
+        }
+
+        /* FUNDO DECORATIVO */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        body::before {
+            width: 400px;
+            height: 400px;
+            background: #00ffc3;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: #004c7a;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        /* TELA */
+        .screen {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .active {
+            display: flex;
+        }
+
+        /* CARD PRINCIPAL */
+        .card-main {
+            width: 850px;
+            height: 520px;
+            display: flex;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* LADO ESQUERDO */
+        .left {
+            width: 50%;
+            padding: 50px;
+            color: white;
+        }
+
+        /* LADO DIREITO */
+        .right {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* INPUTS */
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* BOTÃO */
+        button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        /* LINK */
+        .link {
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* DASHBOARD */
+        .dashboard {
+            flex-direction: column;
+            padding: 40px;
+            color: white;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .result {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .history {
+            max-height: 140px;
+            overflow: auto;
+            font-size: 13px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- LOGIN -->
+    <div id="login" class="screen active">
+        <div class="card-main">
+            <div class="left">
+                <h1>MIGRA TRACK</h1>
+                <input id="emailLogin" placeholder="Email">
+                <input id="senhaLogin" type="password" placeholder="Senha">
+                <button onclick="login()">Entrar</button>
+                <div class="link" onclick="irCadastro()">Criar conta</div>
+            </div>
+            <div class="right">
+                <h2>Saúde Inteligente</h2>
+                <p>Diagnóstico rápido, simples e acessível para todos.</p>
+            </div>
+        </div>
+    </div>
+    <!-- CADASTRO -->
+    <div id="cadastro" class="screen">
+        <div class="card-main">
+            <div class="left">
+                <h1>Criar Conta</h1>
+                <input id="emailCad" placeholder="Email">
+                <input id="senhaCad" type="password" placeholder="Senha">
+                <button onclick="registrar()">Cadastrar</button>
+                <div class="link" onclick="voltar()">Voltar</div>
+            </div>
+            <div class="right">
+                <h2>Bem-vindo</h2>
+                <p>Comece a usar a IA agora.</p>
+            </div>
+        </div>
+    </div>
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="screen dashboard">
+        <div class="topbar">
+            <h2>MIGRA TRACK</h2>
+            <button onclick="logout()">Sair</button>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <h3>Sintomas</h3>
+                <input id="sintoma" placeholder="Digite aqui...">
+                <button onclick="analisar()">Analisar</button>
+            </div>
+            <div class="card">
+                <h3>Resultado</h3>
+                <div id="resultado" class="result">Aguardando...</div>
+            </div>
+            <div class="card">
+                <h3>Status</h3>
+                <div id="status">Sem dados</div>
+            </div>
+            <div class="card">
+                <h3>Histórico</h3>
+                <div id="historico" class="history"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        let user = null;
+        let historico = [];
+        /* TROCAR TELA */
+        function mudar(id) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+        /* LOGIN/CADASTRO */
+        function irCadastro() { mudar("cadastro"); }
+        function voltar() { mudar("login"); }
+        /* REGISTRAR */
+        function registrar() {
+            user = {
+                email: emailCad.value,
+                senha: senhaCad.value
+            };
+            alert("Conta criada!");
+            mudar("login");
+        }
+        /* LOGIN */
+        function login() {
+            if (!user) {
+                alert("Cadastre-se primeiro");
+                return;
+            }
+            if (emailLogin.value === user.email && senhaLogin.value === user.senha) {
+                mudar("dashboard");
+            } else {
+                alert("Erro no login");
+            }
+        }
+        /* IA PROFISSIONAL */
+        function analisar() {
+            let s = sintoma.value.toLowerCase();
+            let r = "";
+            let st = "";
+            if (s.includes("febre")) {
+                r = "A presença de febre indica que o organismo pode estar reagindo a uma infecção, como viral ou bacteriana. Recomenda-se monitorar a temperatura corporal, manter hidratação adequada e observar outros sintomas associados.";
+                st = "Atenção: monitoramento necessário.";
+            }
+            else if (s.includes("dor de cabeça") || s.includes("cabeça")) {
+                r = "A dor de cabeça pode estar associada a fatores como estresse, desidratação, tensão muscular ou alterações no sono. É recomendado repouso, boa hidratação e evitar estímulos intensos.";
+                st = "Quadro leve a moderado.";
+            }
+            else if (s.includes("dor")) {
+                r = "A dor relatada pode ter múltiplas causas, incluindo esforço físico, inflamações ou tensões musculares. A evolução e localização da dor devem ser observadas.";
+                st = "Acompanhamento recomendado.";
+            }
+            else if (s.includes("tosse")) {
+                r = "A tosse pode estar relacionada a irritações nas vias respiratórias ou quadros infecciosos leves. Caso persista por mais de alguns dias, é recomendada avaliação médica.";
+                st = "Monitoramento contínuo.";
+            }
+            else if (s.includes("cansaço") || s.includes("fraqueza")) {
+                r = "O cansaço pode estar associado à fadiga física, estresse, falta de sono ou possíveis alterações metabólicas. A persistência do sintoma deve ser investigada.";
+                st = "Atenção moderada.";
+            }
+            else {
+                r = "Os sintomas informados não são suficientes para uma avaliação precisa. Recomenda-se procurar um profissional de saúde para diagnóstico adequado.";
+                st = "Indefinido.";
+            }
+            resultado.innerText = r;
+            status.innerText = st;
+            historico.push(s + " → " + r);
+            let h = document.getElementById("historico");
+            h.innerHTML = historico.map(x => "<div>" + x + "</div>").join("");
+        }
+        /* LOGOUT */
+        function logout() {
+            mudar("login");
+        }
+    </script>
+</body>
+
+</html>
